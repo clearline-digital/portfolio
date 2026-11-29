@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northside Detail &amp; Refresh — Edmonton Mobile Detailing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <!-- Top Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
+      <div>
+        <span class="text-lg font-bold tracking-tight text-white">Northside Detail &amp; Refresh</span>
+        <span class="ml-2 hidden text-xs text-sky-400 sm:inline">Edmonton, AB</span>
+      </div>
+      <a href="#quote" class="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400">
+        Get Instant Quote
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    <p class="text-xs font-semibold uppercase tracking-widest text-sky-400">Mobile Service • Winter Salt &amp; Interior Reset</p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+      Showroom-clean vehicles without leaving your driveway.
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-slate-300">
+      We come to your home or workplace across Edmonton with spot-free water, steam extraction, and interior protection built for tough Alberta roads.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#quote" class="rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-400">
+        Estimate My Price
+      </a>
+      <a href="#packages" class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+        View Packages
+      </a>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="mx-auto max-w-4xl px-5 py-6">
+    <h2 class="text-2xl font-bold text-white">Popular Packages</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <p class="text-xs font-semibold uppercase text-sky-400">Interior Only</p>
+        <h3 class="mt-1 text-lg font-bold text-white">Cabin Refresh</h3>
+        <p class="mt-2 text-2xl font-bold text-white">$140 <span class="text-xs font-normal text-slate-400">base</span></p>
+        <p class="mt-2 text-sm text-slate-300">Deep vacuum, steam wipe-down, salt stain removal, glass polish, and matte trim dressing.</p>
+      </div>
+      <div class="rounded-xl border border-sky-500/60 bg-slate-900 p-5">
+        <p class="text-xs font-semibold uppercase text-sky-400">Most Booked</p>
+        <h3 class="mt-1 text-lg font-bold text-white">Full Inside &amp; Out</h3>
+        <p class="mt-2 text-2xl font-bold text-white">$220 <span class="text-xs font-normal text-slate-400">base</span></p>
+        <p class="mt-2 text-sm text-slate-300">Complete interior detail plus hand foam wash, wheel &amp; fender flush, and spray sealant.</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <p class="text-xs font-semibold uppercase text-sky-400">Seasonal Reset</p>
+        <h3 class="mt-1 text-lg font-bold text-white">Winter Salt &amp; Pet</h3>
+        <p class="mt-2 text-2xl font-bold text-white">$185 <span class="text-xs font-normal text-slate-400">base</span></p>
+        <p class="mt-2 text-sm text-slate-300">Heavy floor-mat neutralization, carpet shampoo/extraction, and pet hair removal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quote Estimator + Booking Form -->
+  <section id="quote" class="mx-auto max-w-4xl px-5 py-10">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-white">Instant Quote &amp; Booking Request</h2>
+      <p class="mt-1 text-sm text-slate-400">Select your vehicle size and package to estimate pricing, then request a time slot.</p>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-200">1. Vehicle Size</label>
+            <div class="mt-2 grid grid-cols-3 gap-2" id="vehicle-buttons">
+              <button type="button" data-mult="1" class="veh-btn rounded-lg border border-sky-500 bg-sky-500/20 px-3 py-2 text-sm font-semibold text-white">
+                Sedan / Coupe
+              </button>
+              <button type="button" data-mult="1.2" class="veh-btn rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500">
+                SUV / Crossover
+              </button>
+              <button type="button" data-mult="1.35" class="veh-btn rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500">
+                Truck / 3-Row
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="pkg-select" class="block text-sm font-medium text-slate-200">2. Service Package</label>
+            <select id="pkg-select" class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white">
+              <option value="140">Cabin Refresh ($140 base)</option>
+              <option value="220" selected>Full Inside &amp; Out ($220 base)</option>
+              <option value="185">Winter Salt &amp; Pet ($185 base)</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <p class="text-xs uppercase tracking-wider text-slate-400">Estimated Total (CAD)</p>
+            <p id="quote-total" class="mt-1 text-3xl font-bold text-sky-400">$220</p>
+            <p class="mt-1 text-xs text-slate-400">Final price confirmed after quick condition check.</p>
+          </div>
+        </div>
+
+        <form id="booking-form" class="space-y-3">
+          <div>
+            <label for="name" class="block text-xs font-medium text-slate-300">Your Name</label>
+            <input id="name" type="text" required placeholder="Alex Morgan" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-medium text-slate-300">Phone or Email</label>
+            <input id="phone" type="text" required placeholder="(780) 555-0194" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="area" class="block text-xs font-medium text-slate-300">Edmonton Neighbourhood &amp; Preferred Day</label>
+            <input id="area" type="text" placeholder="Mill Woods — Saturday morning" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+          </div>
+          <button type="submit" class="w-full rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400">
+            Request Appointment
+          </button>
+          <p id="form-status" class="hidden rounded-lg bg-emerald-950/80 border border-emerald-700 p-3 text-xs text-emerald-200"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="mx-auto max-w-4xl px-5 pb-14">
+    <h2 class="text-xl font-bold text-white">Local Drivers</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm text-slate-300">
+        "Got winter salt and dog hair out of my RAV4 in one afternoon right in my driveway. Super easy booking."
+        <p class="mt-2 font-semibold text-white">— Devon K., South Edmonton</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm text-slate-300">
+        "Showed up on time, clear pricing up front, and my truck interior looks brand new."
+        <p class="mt-2 font-semibold text-white">— Tara B., St. Albert / Northside</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let multiplier = 1;
+    const pkgSelect = document.getElementById('pkg-select');
+    const quoteTotal = document.getElementById('quote-total');
+    const buttons = document.querySelectorAll('.veh-btn');
+
+    function updateQuote() {
+      const base = Number(pkgSelect.value);
+      const total = Math.round(base * multiplier);
+      quoteTotal.textContent = '$' + total;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        multiplier = Number(btn.dataset.mult);
+        buttons.forEach((b) => {
+          b.className = 'veh-btn rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500';
+        });
+        btn.className = 'veh-btn rounded-lg border border-sky-500 bg-sky-500/20 px-3 py-2 text-sm font-semibold text-white';
+        updateQuote();
+      });
+    });
+
+    pkgSelect.addEventListener('change', updateQuote);
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.textContent = 'Request noted for ' + quoteTotal.textContent + ' (' + pkgSelect.options[pkgSelect.selectedIndex].text.split(' (')[0] + '). Connect a form endpoint like Formspree to receive submissions by email.';
+      status.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

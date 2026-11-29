@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Aura | Modern Studio &amp; Salon</title>
+  <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Clean Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#EFE9E0',
+            stonewarm: '#E2D8CA',
+            charcoal: '#23201E',
+            espresso: '#3B3531',
+            terracotta: '#B86B4B',
+            terracottaDark: '#9A5437',
+            goldaccent: '#C4A265',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stonewarm/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-full bg-charcoal text-cream flex items-center justify-center font-serif text-lg tracking-wider group-hover:bg-terracotta transition-colors">
+            A
+          </span>
+          <div class="leading-tight">
+            <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight block">Atelier Aura</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-espresso/70 block -mt-1">Studio &amp; Salon</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso">
+          <a href="#services" class="hover:text-terracotta transition-colors">Services</a>
+          <a href="#vibe" class="hover:text-terracotta transition-colors">The Space</a>
+          <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
+          <a href="#location" class="hover:text-terracotta transition-colors">Hours &amp; Location</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <a href="#book" class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full bg-charcoal text-cream text-xs sm:text-sm font-medium tracking-wide hover:bg-terracotta transition-colors shadow-sm">
+            Book Now
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-sand transition-colors"
+          >
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-stonewarm/70 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-sand">Service Menu</a>
+      <a href="#vibe" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-sand">Studio &amp; Work</a>
+      <a href="#reviews" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-sand">Client Reviews</a>
+      <a href="#location" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-sand">Hours &amp; Location</a>
+      <div class="pt-2">
+        <a href="#book" class="mobile-link block w-full text-center py-3 rounded-full bg-terracotta text-white font-medium text-sm shadow-sm">
+          Request Appointment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 space-y-6 text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-stonewarm text-xs font-medium text-espresso">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span>Now Accepting New Clients &bull; Downtown District</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+              Effortless hair, sculpted brows &amp; <span class="italic text-terracotta font-normal">radiant skin.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-espresso/85 leading-relaxed max-w-xl">
+              An intimate, sunlit beauty studio specializing in lived-in dimensional color, precision brow artistry, and restorative facials tailored to your natural features.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a href="#book" class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-charcoal text-cream text-sm font-medium tracking-wide hover:bg-terracotta transition-colors shadow-md">
+                Book Your Appointment
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-sand text-charcoal border border-stonewarm text-sm font-medium hover:bg-stonewarm/60 transition-colors">
+                Explore Service Menu
+              </a>
+            </div>
+
+            <!-- Social Proof Strip -->
+            <div class="pt-4 flex flex-wrap items-center gap-6 border-t border-stonewarm/70 text-xs sm:text-sm text-espresso">
+              <div class="flex items-center gap-1.5">
+                <span class="text-goldaccent text-base">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="font-semibold text-charcoal">4.98</span>
+                <span class="text-espresso/75">(180+ Google Reviews)</span>
+              </div>
+              <div class="hidden sm:block h-4 w-px bg-stonewarm"></div>
+              <div class="text-espresso/80">
+                Complimentary 15-min consultations
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Visual Card -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-sand border border-stonewarm shadow-xl aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
+              <img
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
+                alt="Sunlit modern salon interior with warm neutral styling stations"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x1100/EFE9E0/23201E?text=Atelier+Aura+Studio';"
+                class="w-full h-full object-cover object-center"
+              />
+              <!-- Floating Quick-Info Badge -->
+              <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-cream/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-stonewarm/80 shadow-lg flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">First-Visit Offer</p>
+                  <p class="font-serif text-lg sm:text-xl font-semibold text-charcoal">15% Off Your First Signature Service</p>
+                </div>
+                <a href="#book" class="shrink-0 px-4 py-2.5 rounded-full bg-terracotta text-white text-xs font-medium hover:bg-terracottaDark transition-colors">
+                  Claim &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Service Menu Section -->
+    <section id="services" class="py-14 sm:py-20 bg-sand/60 border-y border-stonewarm/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Curated Menu</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal">Signature Services &amp; Pricing</h2>
+          <p class="mt-3 text-sm sm:text-base text-espresso/80">
+            Transparent pricing with personalized consultations included. Tap any service to pre-select it in the booking form below.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8" role="tablist" aria-label="Service Categories">
+          <button type="button" data-category="all" class="service-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-cream transition-all shadow-sm">
+            All Services
+          </button>
+          <button type="button" data-category="hair" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-espresso border border-stonewarm hover:border-charcoal transition-all">
+            Hair Studio
+          </button>
+          <button type="button" data-category="brows" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-espresso border border-stonewarm hover:border-charcoal transition-all">
+            Aesthetics &amp; Brows
+          </button>
+          <button type="button" data-category="lash" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-espresso border border-stonewarm hover:border-charcoal transition-all">
+            Lash &amp; Glow
+          </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="service-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Hair 1 -->
+          <div data-cat="hair" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Hair Studio &bull; 75 Min</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">Signature Cut &amp; Gloss Blowout</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$85</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Tailored dry or wet haircut, restorative botanical scalp massage, shine-enhancing clear gloss, and bouncy round-brush finish.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Includes wash &amp; style</span>
+              <button type="button" onclick="selectService('Signature Cut & Gloss Blowout ($85)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Hair 2 -->
+          <div data-cat="hair" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Hair Studio &bull; 2.5 Hrs</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">Lived-In Dimensional Balayage</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$220+</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Hand-painted sun-kissed dimension with seamless root melt, bond-building treatment, custom toner, and signature wave styling.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Low-maintenance grow-out</span>
+              <button type="button" onclick="selectService('Lived-In Dimensional Balayage ($220+)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Aesthetics & Brows 1 -->
+          <div data-cat="brows" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Aesthetics &amp; Brows &bull; 50 Min</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">Brow Lamination, Sculpt &amp; Tint</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$95</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Keratin brow lift for fuller, feathery symmetry, custom hybrid stain or tint, precision mapping, waxing, and soothing peptide balm.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Lasts 6–8 weeks</span>
+              <button type="button" onclick="selectService('Brow Lamination, Sculpt & Tint ($95)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Aesthetics & Brows 2 -->
+          <div data-cat="brows" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Aesthetics &amp; Brows &bull; 60 Min</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">Aura Sculpting &amp; Hydration Facial</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$135</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Enzyme exfoliation, gentle ultrasonic extractions, lymphatic gua sha facial massage, and barrier-repair hyaluronic mask.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Zero downtime glow</span>
+              <button type="button" onclick="selectService('Aura Sculpting & Hydration Facial ($135)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Lash & Glow 1 -->
+          <div data-cat="lash" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Lash &amp; Glow &bull; 55 Min</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">Keratin Lash Lift &amp; Deep Tint</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$90</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Curls and lengthens your natural lashes from the root with a rich blue-black keratin tint—no extensions or daily curler needed.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Waterproof after 24 hrs</span>
+              <button type="button" onclick="selectService('Keratin Lash Lift & Deep Tint ($90)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Lash & Glow 2 -->
+          <div data-cat="lash" class="service-card bg-cream p-5 sm:p-6 rounded-2xl border border-stonewarm/80 flex flex-col justify-between hover:border-terracotta/60 transition-colors">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Lash &amp; Glow &bull; 90 Min</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-0.5">The Event-Ready Aura Package</h3>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal shrink-0">$165</span>
+              </div>
+              <p class="mt-2.5 text-sm text-espresso/80 leading-relaxed">
+                Our most booked combo: Brow Sculpt &amp; Tint, Keratin Lash Lift, and a silk blowout so you walk out camera-ready.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60 flex items-center justify-between">
+              <span class="text-xs text-espresso/70">Save $20 bundled</span>
+              <button type="button" onclick="selectService('The Event-Ready Aura Package ($165)')" class="text-xs font-semibold text-terracotta hover:text-charcoal transition-colors">
+                Select Service &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Aesthetic & Recent Work Gallery -->
+    <section id="vibe" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">The Aesthetic</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Calm Space, Intentional Craft</h2>
+          </div>
+          <a href="#book" class="text-sm font-medium text-charcoal underline underline-offset-4 hover:text-terracotta transition-colors">
+            Follow @atelieraura.studio &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <div class="group rounded-3xl overflow-hidden bg-sand border border-stonewarm">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
+                alt="Soft dimensional hair styling and natural wave finish"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE9E0/23201E?text=Dimensional+Color';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">Color &amp; Texture</p>
+              <h3 class="font-serif text-xl font-semibold text-charcoal mt-1">Soft Dimensional Brunettes &amp; Blondes</h3>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group rounded-3xl overflow-hidden bg-sand border border-stonewarm">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
+                alt="Holistic facial treatment in serene studio room"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE9E0/23201E?text=Holistic+Skincare';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">Skin &amp; Brows</p>
+              <h3 class="font-serif text-xl font-semibold text-charcoal mt-1">Barrier-First Facials &amp; Natural Brows</h3>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group rounded-3xl overflow-hidden bg-sand border border-stonewarm sm:col-span-2 lg:col-span-1">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
+                alt="Warm minimalist salon lounge with travertine and linen details"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE9E0/23201E?text=The+Studio+Lounge';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">The Experience</p>
+              <h3 class="font-serif text-xl font-semibold text-charcoal mt-1">Herbal Tea Bar &amp; Unrushed Appointments</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section id="reviews" class="py-14 sm:py-20 bg-charcoal text-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.22em] text-goldaccent font-semibold mb-2">Client Love</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold">Trusted by Locals Who Value Subtle Luxury</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Review 1 -->
+          <article class="bg-espresso/50 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-goldaccent text-base tracking-widest mb-4" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-sm sm:text-base text-cream/90 leading-relaxed">
+                &ldquo;Hands down the best balayage I&rsquo;ve ever had. They actually listened to how low-maintenance I wanted my routine to be, and the studio feels like a mini spa retreat.&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-terracotta/30 border border-terracotta text-cream flex items-center justify-center font-serif font-semibold">M</div>
+              <div>
+                <p class="text-sm font-medium text-cream">Maya Lin</p>
+                <p class="text-xs text-cream/60">Dimensional Balayage &bull; Verified Google Review</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-espresso/50 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-goldaccent text-base tracking-widest mb-4" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-sm sm:text-base text-cream/90 leading-relaxed">
+                &ldquo;I booked the Brow Lamination &amp; Lash Lift before a wedding weekend and woke up looking completely put-together without a drop of makeup. Already rebooked.&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-terracotta/30 border border-terracotta text-cream flex items-center justify-center font-serif font-semibold">S</div>
+              <div>
+                <p class="text-sm font-medium text-cream">Sophia Alvarez</p>
+                <p class="text-xs text-cream/60">Brow &amp; Lash Lift &bull; Verified Google Review</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-espresso/50 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-goldaccent text-base tracking-widest mb-4" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-sm sm:text-base text-cream/90 leading-relaxed">
+                &ldquo;From the warm towel and chamomile tea when you walk in to the sculpting facial itself, every detail is thoughtful. My skin glowed for two straight weeks.&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-terracotta/30 border border-terracotta text-cream flex items-center justify-center font-serif font-semibold">C</div>
+              <div>
+                <p class="text-sm font-medium text-cream">Claire Henderson</p>
+                <p class="text-xs text-cream/60">Aura Hydration Facial &bull; Verified Google Review</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Inquiry Form & Location Section -->
+    <section id="book" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Studio Info & Hours Column -->
+          <div id="location" class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Reserve Your Visit</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Request an Appointment</h2>
+              <p class="mt-3 text-sm sm:text-base text-espresso/80 leading-relaxed">
+                Select your preferred service and time window. Our concierge confirms all requests via text or email within 2 business hours.
+              </p>
+            </div>
+
+            <div class="bg-sand/80 rounded-3xl p-6 border border-stonewarm space-y-5">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-charcoal">Studio Address</h3>
+                <p class="text-sm text-espresso mt-1">418 Mercer Street, Suite 204<br />Arts &amp; Design District</p>
+              </div>
+
+              <div class="border-t border-stonewarm/70 pt-4">
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-charcoal">Studio Hours</h3>
+                <ul class="text-sm text-espresso mt-1.5 space-y-1">
+                  <li class="flex justify-between"><span>Tue – Fri</span><span class="font-medium">9:30 AM – 7:00 PM</span></li>
+                  <li class="flex justify-between"><span>Saturday</span><span class="font-medium">9:00 AM – 5:00 PM</span></li>
+                  <li class="flex justify-between text-espresso/60"><span>Sun – Mon</span><span>Closed (By Private Request)</span></li>
+                </ul>
+              </div>
+
+              <div class="border-t border-stonewarm/70 pt-4">
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-charcoal">Direct Text / Call</h3>
+                <p class="text-sm font-medium text-terracotta mt-1">(555) 234-8910 &bull; hello@atelieraurastudio.com</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Form Card -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-stonewarm shadow-lg">
+              <!-- Live Form -->
+              <form id="booking-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Full Name *</label>
+                    <input
+                      type="text"
+                      id="client-name"
+                      name="name"
+                      required
+                      placeholder="e.g. Jordan Taylor"
+                      class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal placeholder:text-espresso/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Mobile Number (For SMS Confirmation) *</label>
+                    <input
+                      type="tel"
+                      id="client-phone"
+                      name="phone"
+                      required
+                      placeholder="(555) 019-2834"
+                      class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal placeholder:text-espresso/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Email Address *</label>
+                  <input
+                    type="email"
+                    id="client-email"
+                    name="email"
+                    required
+                    placeholder="jordan@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal placeholder:text-espresso/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="service-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Desired Service *</label>
+                  <select
+                    id="service-select"
+                    name="service"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                  >
+                    <option value="">Choose a service...</option>
+                    <option value="Signature Cut & Gloss Blowout ($85)">Signature Cut &amp; Gloss Blowout ($85)</option>
+                    <option value="Lived-In Dimensional Balayage ($220+)">Lived-In Dimensional Balayage ($220+)</option>
+                    <option value="Brow Lamination, Sculpt & Tint ($95)">Brow Lamination, Sculpt &amp; Tint ($95)</option>
+                    <option value="Aura Sculpting & Hydration Facial ($135)">Aura Sculpting &amp; Hydration Facial ($135)</option>
+                    <option value="Keratin Lash Lift & Deep Tint ($90)">Keratin Lash Lift &amp; Deep Tint ($90)</option>
+                    <option value="The Event-Ready Aura Package ($165)">The Event-Ready Aura Package ($165)</option>
+                    <option value="Complimentary 15-Min Consultation ($0)">Complimentary 15-Min Consultation ($0)</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="preferred-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Preferred Date *</label>
+                    <input
+                      type="date"
+                      id="preferred-date"
+                      name="date"
+                      required
+                      class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="preferred-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Preferred Time Window</label>
+                    <select
+                      id="preferred-time"
+                      name="time"
+                      class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                    >
+                      <option value="Morning (9:30 AM – 12:00 PM)">Morning (9:30 AM – 12:00 PM)</option>
+                      <option value="Midday (12:00 PM – 3:00 PM)">Midday (12:00 PM – 3:00 PM)</option>
+                      <option value="Late Afternoon / Evening (3:00 PM – 7:00 PM)">Late Afternoon / Evening (3:00 PM – 7:00 PM)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Notes or Hair/Skin Goals (Optional)</label>
+                  <textarea
+                    id="notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Tell us about your hair history, sensitivities, or upcoming event..."
+                    class="w-full px-4 py-3 rounded-xl bg-cream border border-stonewarm text-sm text-charcoal placeholder:text-espresso/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+                  ></textarea>
+                </div>
+
+                <!-- Inline Validation Feedback Banner -->
+                <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium">
+                  Please fill in your name, phone number, email, desired service, and preferred date so we can hold your spot.
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-4 px-6 rounded-full bg-charcoal text-cream font-medium text-sm tracking-wide hover:bg-terracotta transition-colors shadow-md"
+                >
+                  Send Booking Request
+                </button>
+                <p class="text-[11px] text-center text-espresso/65">
+                  No deposit required to request a time. Free rescheduling up to 24 hours prior.
+                </p>
+              </form>
+
+              <!-- Instant Confirmation State (Shown on Submit) -->
+              <div id="booking-confirmation" class="hidden text-center py-6 space-y-5">
+                <div class="w-14 h-14 rounded-full bg-terracotta/15 text-terracotta mx-auto flex items-center justify-center">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Request Received</p>
+                  <h3 class="font-serif text-3xl font-semibold text-charcoal mt-1">We&rsquo;ve Got Your Spot Penciled In!</h3>
+                  <p id="confirmation-summary" class="mt-2.5 text-sm text-espresso/85 max-w-md mx-auto leading-relaxed"></p>
+                </div>
+                <div class="bg-cream rounded-2xl p-4 border border-stonewarm text-xs text-espresso/80 max-w-md mx-auto">
+                  A studio coordinator will text your confirmation link shortly. Need to make a change? Reply directly to our SMS.
+                </div>
+                <button
+                  type="button"
+                  id="reset-booking-btn"
+                  class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-stonewarm text-xs font-medium text-charcoal hover:bg-sand transition-colors"
+                >
+                  Book Another Service
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="bg-sand border-t border-stonewarm/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso/75">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-lg font-semibold text-charcoal">Atelier Aura</span>
+        <span>&bull; Studio &amp; Salon</span>
+      </div>
+      <p>&copy; 2026 Atelier Aura Studio. Crafted for effortless beauty.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Service Category Filtering
+    const tabs = document.querySelectorAll('.service-tab');
+    const cards = document.querySelectorAll('.service-card');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-category');
+
+        tabs.forEach((t) => {
+          t.classList.remove('bg-charcoal', 'text-cream', 'shadow-sm');
+          t.classList.add('bg-cream', 'text-espresso', 'border', 'border-stonewarm');
+        });
+        tab.classList.add('bg-charcoal', 'text-cream', 'shadow-sm');
+        tab.classList.remove('bg-cream', 'text-espresso', 'border', 'border-stonewarm');
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-cat');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Pre-select service from menu card and smooth scroll to booking form
+    function selectService(serviceValue) {
+      const selectEl = document.getElementById('service-select');
+      const bookingSection = document.getElementById('book');
+      const formEl = document.getElementById('booking-form');
+      const confirmEl = document.getElementById('booking-confirmation');
+
+      // Ensure form is visible if user previously submitted
+      formEl.classList.remove('hidden');
+      confirmEl.classList.add('hidden');
+
+      selectEl.value = serviceValue;
+      bookingSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => selectEl.focus(), 450);
+    }
+
+    // Set minimum selectable date to today
+    const dateInput = document.getElementById('preferred-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+      dateInput.value = today;
+    }
+
+    // Interactive Booking Form Submission
+    const bookingForm = document.getElementById('booking-form');
+    const formError = document.getElementById('form-error');
+    const bookingConfirmation = document.getElementById('booking-confirmation');
+    const confirmationSummary = document.getElementById('confirmation-summary');
+    const resetBookingBtn = document.getElementById('reset-booking-btn');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const service = document.getElementById('service-select').value;
+      const date = document.getElementById('preferred-date').value;
+      const time = document.getElementById('preferred-time').value;
+
+      if (!name || !phone || !email || !service || !date) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      confirmationSummary.innerHTML = `Thank you, <strong>${name}</strong>. We received your request for <strong>${service}</strong> on <strong>${date}</strong> (${time}).`;
+
+      bookingForm.classList.add('hidden');
+      bookingConfirmation.classList.remove('hidden');
+    });
+
+    resetBookingBtn.addEventListener('click', () => {
+      bookingForm.reset();
+      if (dateInput) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      bookingConfirmation.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
